@@ -343,7 +343,7 @@ def get_metrics_dataframe(
     # Add confusion matrix
     for class_name_a, class_data_a in ontology.items():
         for class_name_b, class_data_b in ontology.items():
-            results[class_name_a][class_name_b] = metrics_factory.confusion_matrix[
+            results[class_name_b][class_name_a] = metrics_factory.confusion_matrix[
                 class_data_a["idx"], class_data_b["idx"]
             ]
 

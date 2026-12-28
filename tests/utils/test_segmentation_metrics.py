@@ -272,3 +272,20 @@ def test_compute_iou_matrix():
             compute_iou_matrix_reference(pred, gt),
             atol=1e-10,
         )
+
+
+def test_report_direction():
+    from perceptionmetrics.utils.segmentation_metrics import get_metrics_dataframe
+
+    m = SegmentationMetricsFactory(2)
+    m.update(
+        pred=np.array([0, 1, 1, 1]),
+        gt=np.array([0, 0, 0, 1])
+    )
+
+    report = get_metrics_dataframe(
+        m, {"road": {"idx": 0}, "car": {"idx": 1}}
+    )
+
+    assert report.loc["road", "car"] == 2
+    assert report.loc["car", "road"] == 0
